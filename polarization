@@ -1,0 +1,110 @@
+
+import numpy as np
+import matplotlib.pyplot as plt 
+import os
+
+
+# theta=np.linspace(0,2*np.pi*1,1000)
+
+# f=lambda th: np.sin(th)*np.cos(th)
+# plt.polar(theta,f(theta),c='k')
+# plt.title('polar plot of sin(x)*cos(x)')
+# plt.show()
+
+# x=[]
+# y=[]
+# coefficents=np.polyfit(x,y,2)
+
+#     for line in f.readlines():
+#         _x, _y = [float(i) for i in line.split()]
+#         x.append(_x)
+#         y.append(_y)    
+# coefficents=np.polyfit(x,y,2)
+# poly_eq=np.poly1d(coefficents)
+
+# y_fit=poly_eq(x)
+
+# plt.scatter()
+#-----------------------
+#fitting polynomial
+#-----------------------
+# degs=[1,2,3,4,5,8,14,18]
+# new_x=np.linspace(0,1)
+# plt.figure(figsize=(6,10))
+# for idx, deg in enumerate(degs):
+#     coefficents=np.polyfit(x,y,deg)
+#     fit=np.poly1d(coefficents)
+#     sst=np.sum((y-np.mean(y))**2)
+#     sse=np.sum((y-fit(x))**2)   
+#     sqr=1-(sse/sst)
+
+#     print(f"========degree({deg}), R^2({sqr:.3f})========")
+#     print(coefficents)
+
+#     ax=plt.subplot(4,2,idx+1)
+#     ax.setzlim(0,1)
+#     ax.set_ylim(-1,1)
+#     ax.text(0.05,-0.9,f"degree={deg}, $R^2$={sqr:.3f}", fontsize=10)
+#     ax.plot(x,y,".k")
+#     ax.plot()
+
+    #학습, 예측 <-이게 머신러닝이 하는거다
+    #머신러닝 결국 선형 회귀로 예측하고자 하는거임
+    #이런 관점에서 x^18 엄청 학습을 잘한거다, 근데 overfitting으로 예측을 못함
+
+#-------------------------------------------
+#derivative module로 만들어서 계속 사용 가능하다.
+# ---------------------------------------------
+ 
+# def f(x):
+#     return 3*x**2+2*x+1
+
+# def derivative(func,_x):
+#     y=[]
+#     h=0.01
+#     for _x in x:
+#         y.append((func(_x+h)-func(_x-h))/(2*h))
+#     return np.array(y)
+# #-------------------------------
+
+
+# if__name__=="__main__":
+#     x=np.linspace(0.10)
+#     y=f(x)
+#     dy=derivative(f,x)
+
+#     plt.plot(x,y,label="f(x)")
+#     plt.plot(x,dy,label="f'(x)")
+#     plt.legend()
+#     plt.show()
+
+#----------sin 미분-------
+def f(x):
+    return np.sin(x)
+
+def derivative(func,x):
+    y=[]
+    h=0.01
+    for _x in x:
+        y.append((func(_x+h)-func(_x-h))/(2*h))
+    return np.array(y)
+
+
+x=np.linspace(0, 2*np.pi, 100)
+y=f(x)
+df=derivative(f,x)
+
+ax1=plt.subplot(2,1,1)
+ax1.set_title("F(x)=sin(x)")
+ax1.plot(x,y, label="F(x)")
+ax1.plot(x,df,label="f'(x)")
+ax1.set_xlim(0, 2*np.pi)
+ax1.set_ylim(-1, 1)
+ax1.axes.xaxis.set_ticklabels([])
+ax1.plot(x,f(x))
+
+ax1.grid(True)
+ax1.legend()
+plt.show()
+    
+#data를 어떻게 미분할깓
